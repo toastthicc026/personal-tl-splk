@@ -5,111 +5,154 @@
    The key (e.g. "noah-slugger") is used in the other data files.
 
    Names are the official English names from the game's master
-   data (mst_character). The 15 main characters are listed first,
-   then the side characters.
+   data (mst_character). The 15 main characters are listed first
+   (grouped by their unit), then the side characters.
 
-   name    : display name
-   color   : the character's "personal color" — used for dialogue
-             bubbles and avatar tiles in story chapters. These are
-             editable placeholders; change the hex values to match
-             the colors you want for each character.
-   image   : optional picture. Leave empty ("") for an automatic
-             initial-letter avatar, or use a path such as
-             "assets/images/characters/noah-slugger.png"
-   handle  : shown under the name on ShareStar posts
+   color     : the character's PERSONAL COLOR, sampled from the
+               official "Sparkrider's Relationship Chart" images
+               (the text boxes / character background boxes).
+               Used for dialogue bubbles, avatar tiles, etc.
+   team      : unit / group name
+   teamColor : the GROUP COLOR, sampled from the same charts.
+   image     : optional picture. Leave empty ("") for an automatic
+               initial-letter avatar, or use a path such as
+               "assets/images/characters/noah-slugger.png"
+   handle    : shown under the name on ShareStar posts
+
+   (Side characters El, Rutie and Maeka have no published chart
+   colors yet — their pastel colors are placeholders.)
    ============================================================ */
 
 window.CHARACTERS = {
 
-  /* ---------- Main characters ---------- */
+  /* ---------- UPbeats! ---------- */
 
   "neo-michell": {
     name: "Neo Michell",
-    color: "#f4a69c",
+    color: "#f43a34",
+    team: "UPbeats!",
+    teamColor: "#ed2946",
     image: "",
     handle: "@neo_michell"
   },
   "hugh-gardner": {
     name: "Hugh Gardner",
-    color: "#a5c8e8",
+    color: "#c2cc0d",
+    team: "UPbeats!",
+    teamColor: "#ed2946",
     image: "",
     handle: "@hugh_gardner"
   },
   "didi-cedric-byrd": {
     name: "Didi Cedric Byrd",
-    color: "#ffd27d",
+    color: "#34d4f3",
+    team: "UPbeats!",
+    teamColor: "#ed2946",
     image: "",
     handle: "@didi_byrd"
   },
   "rasca-moncrief": {
     name: "Rasca Moncrief",
-    color: "#f2b68a",
+    color: "#a4692a",
+    team: "UPbeats!",
+    teamColor: "#ed2946",
     image: "",
     handle: "@rasca_moncrief"
   },
   "ranka-monck": {
     name: "Ranka Monck",
-    color: "#ffb3c1",
+    color: "#dc8901",
+    team: "UPbeats!",
+    teamColor: "#ed2946",
     image: "",
     handle: "@ranka_monck"
   },
+
+  /* ---------- aMazINC. ---------- */
+
   "laughta-vox": {
     name: "Laughta Vox",
-    color: "#b9a4e0",
+    color: "#a2ec01",
+    team: "aMazINC.",
+    teamColor: "#764a74",
     image: "",
     handle: "@laughta_vox"
   },
   "shu-ayakashi": {
     name: "Shu Ayakashi",
-    color: "#8fd4c9",
+    color: "#15c1d1",
+    team: "aMazINC.",
+    teamColor: "#764a74",
     image: "",
     handle: "@shu_ayakashi"
   },
   "noah-slugger": {
     name: "Noah Slugger",
-    color: "#f6d465",
+    color: "#e9da11",
+    team: "aMazINC.",
+    teamColor: "#764a74",
     image: "",
     handle: "@noah_slugger"
   },
+
+  /* ---------- Endelore ---------- */
+
   "lisse-courage": {
     name: "Lisse Courage",
-    color: "#e9a8c9",
+    color: "#e3c11b",
+    team: "Endelore",
+    teamColor: "#22486b",
     image: "",
     handle: "@lisse_courage"
   },
   "chan-rosieriste": {
     name: "Chan Rosieriste",
-    color: "#8fd47c",
+    color: "#3a4ca4",
+    team: "Endelore",
+    teamColor: "#22486b",
     image: "",
     handle: "@chan_rosieriste"
   },
   "nicolas-vanitere": {
     name: "Nicolas Vanitere",
-    color: "#cdbcf0",
+    color: "#ac1b13",
+    team: "Endelore",
+    teamColor: "#22486b",
     image: "",
     handle: "@nicolas_vanitere"
   },
   "sous-chevliel": {
     name: "Sous Chevliel",
-    color: "#9fc0e8",
+    color: "#527b3c",
+    team: "Endelore",
+    teamColor: "#22486b",
     image: "",
     handle: "@sous_chevliel"
   },
+
+  /* ---------- Midveil ---------- */
+
   "elie-cendrillon": {
     name: "Elie Cendrillon",
-    color: "#f7c3bf",
+    color: "#93d3f4",
+    team: "Midveil",
+    teamColor: "#b2eeed",
     image: "",
     handle: "@elie_cendrillon"
   },
   "ash-fragile": {
     name: "Ash Fragile",
-    color: "#b3c2d1",
+    color: "#94e3ca",
+    team: "Midveil",
+    teamColor: "#b2eeed",
     image: "",
     handle: "@ash_fragile"
   },
   "rent-fragile": {
     name: "Rent Fragile",
-    color: "#9ed6b4",
+    color: "#dbb6f5",
+    team: "Midveil",
+    teamColor: "#b2eeed",
     image: "",
     handle: "@rent_fragile"
   },

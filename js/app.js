@@ -53,6 +53,18 @@
     return m + ":" + String(s).padStart(2, "0");
   }
 
+  // Pick a readable text color for a background hex color.
+  function inkOn(hex) {
+    var h = String(hex || "").replace("#", "");
+    if (h.length === 3) h = h.replace(/./g, function (c) { return c + c; });
+    if (!/^[0-9a-fA-F]{6}$/.test(h)) return "#22303a";
+    function lin(v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    var L = 0.2126 * lin(parseInt(h.slice(0, 2), 16)) +
+            0.7152 * lin(parseInt(h.slice(2, 4), 16)) +
+            0.0722 * lin(parseInt(h.slice(4, 6), 16));
+    return L > 0.19 ? "#22303a" : "#ffffff";
+  }
+
   /* ---------------- Data lookups ---------------- */
 
   function charInfo(id) {
@@ -62,6 +74,8 @@
       id: id,
       name: name,
       color: c.color || "#efebe0",
+      team: c.team || "",
+      teamColor: c.teamColor || "",
       image: c.image || "",
       handle: c.handle || "@" + String(id || "unknown").replace(/-/g, "_")
     };
@@ -80,6 +94,8 @@
         color: entry.color || "#8ac8cf",
         image: entry.image || "",
         sub: entry.subtitle || "",
+        team: "",
+        teamColor: "",
         chapters: chapters
       };
     }
@@ -90,6 +106,8 @@
       color: entry.color || c.color,
       image: entry.image || c.image,
       sub: entry.subtitle || "",
+      team: entry.team || c.team,
+      teamColor: entry.teamColor || c.teamColor,
       chapters: chapters
     };
   }
@@ -155,25 +173,32 @@
   function portraitHTML(info, cls) {
     var initial = esc(((info.name || "?").trim().charAt(0) || "?").toUpperCase());
     var spark = sparkleSVG("portrait-sparkle");
+    var style = '--c:' + esc(info.color) + ';--on:' + esc(inkOn(info.color));
     if (info.image) {
-      return '<span class="' + cls + '" style="--c:' + esc(info.color) + '"><img src="' + esc(info.image) + '" alt="' + esc(info.name) + '">' + spark + '</span>';
+      return '<span class="' + cls + '" style="' + style + '"><img src="' + esc(info.image) + '" alt="' + esc(info.name) + '">' + spark + '</span>';
     }
-    return '<span class="' + cls + '" style="--c:' + esc(info.color) + '" aria-hidden="true"><span class="portrait-initial">' + initial + '</span>' + spark + '</span>';
+    return '<span class="' + cls + '" style="' + style + '" aria-hidden="true"><span class="portrait-initial">' + initial + '</span>' + spark + '</span>';
   }
 
   function avatarHTML(id, cls) {
     var c = charInfo(id);
+    var style = '--c:' + esc(c.color) + ';--on:' + esc(inkOn(c.color));
     if (c.image) {
-      return '<span class="' + cls + '" style="--c:' + esc(c.color) + '"><img src="' + esc(c.image) + '" alt="' + esc(c.name) + '"></span>';
+      return '<span class="' + cls + '" style="' + style + '"><img src="' + esc(c.image) + '" alt="' + esc(c.name) + '"></span>';
     }
-    return '<span class="' + cls + '" style="--c:' + esc(c.color) + '" aria-hidden="true">' + esc(((c.name || "?").trim().charAt(0) || "?").toUpperCase()) + '</span>';
+    return '<span class="' + cls + '" style="' + style + '" aria-hidden="true">' + esc(((c.name || "?").trim().charAt(0) || "?").toUpperCase()) + '</span>';
   }
 
   function miniAvatar(c) {
     if (c.image) {
       return '<span class="avatar-mini"><img src="' + esc(c.image) + '" alt=""></span>';
     }
-    return '<span class="avatar-mini" style="--c:' + esc(c.color) + '" aria-hidden="true">' + esc(((c.name || "?").trim().charAt(0) || "?").toUpperCase()) + '</span>';
+    return '<span class="avatar-mini" style="--c:' + esc(c.color) + ';--on:' + esc(inkOn(c.color)) + '" aria-hidden="true">' + esc(((c.name || "?").trim().charAt(0) || "?").toUpperCase()) + '</span>';
+  }
+
+  function teamPill(info, cls) {
+    if (!info.team) return "";
+    return '<span class="' + cls + '" style="background:' + esc(info.teamColor || "#efebe0") + ';color:' + esc(inkOn(info.teamColor || "#efebe0")) + '">' + esc(info.team) + '</span>';
   }
 
   function crumbs(items) {
@@ -280,6 +305,7 @@
       return '<a class="character-card" href="#/story/' + cm(cat) + '/' + cm(entry.id) + '">' +
         portraitHTML(info, "char-portrait") +
         '<span class="char-name">' + esc(info.name) + '</span>' +
+        teamPill(info, "char-team") +
         meta +
       '</a>';
     }).join("");
@@ -323,7 +349,7 @@
         '<header class="page-head entity-head">' +
           portraitHTML(info, "entity-avatar") +
           '<div>' +
-            '<span class="page-kicker">' + esc(s.label) + '</span>' +
+            '<div class="head-tags"><span class="page-kicker">' + esc(s.label) + '</span>' + teamPill(info, "team-pill") + '</div>' +
             '<h1>' + esc(info.name) + '</h1>' +
             (info.sub ? '<p class="page-desc">' + esc(info.sub) + '</p>' : "") +
           '</div>' +
@@ -341,11 +367,12 @@
     if (!line || !line.text) return "";
     if (line.type === "dialogue" || (line.type !== "narration" && line.type !== "place" && line.who)) {
       var c = charInfo(line.who);
+      var on = inkOn(c.color);
       var av = c.image
-        ? '<span class="dialogue-avatar" style="--c:' + esc(c.color) + '"><img src="' + esc(c.image) + '" alt="' + esc(c.name) + '"></span>'
-        : '<span class="dialogue-avatar" style="--c:' + esc(c.color) + '" aria-hidden="true"><span class="portrait-initial">' + esc(((c.name || "?").trim().charAt(0) || "?").toUpperCase()) + '</span>' + sparkleSVG("portrait-sparkle") + '</span>';
+        ? '<span class="dialogue-avatar" style="--c:' + esc(c.color) + ';--on:' + esc(on) + '"><img src="' + esc(c.image) + '" alt="' + esc(c.name) + '"></span>'
+        : '<span class="dialogue-avatar" style="--c:' + esc(c.color) + ';--on:' + esc(on) + '" aria-hidden="true"><span class="portrait-initial">' + esc(((c.name || "?").trim().charAt(0) || "?").toUpperCase()) + '</span>' + sparkleSVG("portrait-sparkle") + '</span>';
       return '<div class="dialogue-row">' + av +
-        '<div class="dialogue-bubble" style="--c:' + esc(c.color) + '"><span class="sr-only">' + esc(c.name) + ': </span>' + esc(line.text) + '</div>' +
+        '<div class="dialogue-bubble" style="--c:' + esc(c.color) + ';--on:' + esc(on) + '"><span class="sr-only">' + esc(c.name) + ': </span>' + esc(line.text) + '</div>' +
       '</div>';
     }
     if (line.type === "narration") {

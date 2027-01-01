@@ -56,4 +56,6 @@ Commit or upload the changed files to the `main` branch (directly on GitHub, or 
 
 ## Placeholder content
 
-Character names come from the game's master data (the 15 main characters + side characters El, Rutie and Maeka); the bubble colors in `data/characters.js` are editable placeholders. All chapter text, call audio/transcripts, Snaps, ShareStar posts and replies in `data/` are sample placeholders so you can see every feature working — replace them with the real translations.
+Character names come from the game's master data (the 15 main characters + side characters El, Rutie and Maeka). The main characters' personal colors, units and unit colors are sampled from the official *Sparkrider's Relationship Chart* graphics and set in `data/characters.js` (side characters use placeholder pastels). All chapter text, call audio/transcripts, Snaps, ShareStar posts and replies in `data/` are sample placeholders so you can see every feature working — replace them with the real translations.
+
+Each main character also has `team` / `teamColor` fields in `data/characters.js` — they show as the small unit badge on character cards and table-of-contents headers.
